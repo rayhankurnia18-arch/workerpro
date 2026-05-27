@@ -13,8 +13,8 @@ class Job extends Model
         'company',
         'location',
         'salary',
-        'tags',
         'description',
+        'tags',
         'is_active',
     ];
 

@@ -1,263 +1,36 @@
 @extends('layouts.app')
-
 @section('title', ($lesson['title'] ?? 'Pelajaran') . ' - WorkerPro')
-
 @section('content')
+@once
+<style>
+html,body{margin:0!important;overflow-x:hidden!important;}body{background:#f6f7fb!important;}.wp-course-page,.wp-course-page *{box-sizing:border-box;}.wp-course-page{min-height:100vh;padding:0 0 104px;background:radial-gradient(circle at 10% -10%,rgba(124,58,237,.16),transparent 26%),radial-gradient(circle at 94% 2%,rgba(37,99,235,.12),transparent 24%),linear-gradient(180deg,#f5f3ff 0,#f8fafc 300px,#f6f7fb 100%);font-family:Inter,Arial,sans-serif;color:#0f172a;}.wp-course-page a{text-decoration:none;color:inherit;}.wp-course-topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);border-bottom:1px solid rgba(226,232,240,.92);backdrop-filter:blur(14px);}.wp-course-topbar-inner{width:min(1440px,calc(100vw - 48px));margin:0 auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:16px;}.wp-course-title-wrap{display:flex;align-items:center;gap:14px;min-width:0;}.wp-course-back{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:#fff;border:1px solid #e6e9f2;color:#111827;font-size:30px;line-height:1;box-shadow:0 10px 26px rgba(15,23,42,.06);}.wp-course-title-wrap h1{margin:0;color:#0f172a;font-size:25px;font-weight:950;letter-spacing:-.04em;line-height:1;}.wp-course-title-wrap p{margin:6px 0 0;color:#64748b;font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw;}.wp-course-top-chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 13px;border-radius:999px;background:#f3e8ff;color:#7c3aed;border:1px solid #e9d5ff;font-size:13px;font-weight:900;white-space:nowrap;}.wp-course-top-chip svg,.wp-course-top-chip [data-lucide]{width:17px!important;height:17px!important;stroke:#7c3aed!important;}.wp-course-steps-wrap{background:rgba(255,255,255,.74);border-bottom:1px solid #e8ebf3;backdrop-filter:blur(14px);}.wp-course-steps{width:min(1440px,calc(100vw - 48px));margin:0 auto;padding:20px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}.wp-course-step{position:relative;min-height:68px;padding:12px 14px;border-radius:20px;background:#fff;border:1px solid #e6e9f2;display:flex;align-items:center;gap:12px;color:#64748b;box-shadow:0 10px 28px rgba(15,23,42,.04);overflow:hidden;}.wp-course-step:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#e5e7eb;}.wp-course-step.is-active{border-color:#c4b5fd;background:linear-gradient(135deg,#ffffff,#f7f2ff);color:#6d28d9;box-shadow:0 18px 40px rgba(124,58,237,.11);}.wp-course-step.is-done{border-color:#bbf7d0;background:linear-gradient(135deg,#ffffff,#f0fdf4);color:#15803d;}.wp-course-step.is-active:after{background:linear-gradient(90deg,#2563eb,#9333ea);}.wp-course-step.is-done:after{background:#22c55e;}.wp-course-step-num{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:0 0 38px;background:#eef2ff;color:#4f46e5;font-weight:950;}.wp-course-step.is-active .wp-course-step-num{background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;box-shadow:0 10px 24px rgba(124,58,237,.24);}.wp-course-step.is-done .wp-course-step-num{background:#dcfce7;color:#16a34a;}.wp-course-step b{display:block;font-size:13px;font-weight:950;color:inherit;}.wp-course-step span:not(.wp-course-step-num){display:block;margin-top:3px;font-size:12px;color:#94a3b8;}.wp-course-main{width:min(1440px,calc(100vw - 48px));margin:0 auto;padding:30px 0 42px;}.wp-course-hero{position:relative;overflow:hidden;border-radius:34px;padding:30px;background:linear-gradient(135deg,#2563eb,#6d28d9 55%,#b01df7);color:#fff;box-shadow:0 24px 70px rgba(88,28,135,.20);isolation:isolate;margin-bottom:20px;}.wp-course-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:54px 54px;opacity:.42;pointer-events:none;}.wp-course-hero:after{content:"";position:absolute;right:-80px;bottom:-90px;width:260px;height:260px;border-radius:999px;background:rgba(255,255,255,.18);z-index:-1;}.wp-course-hero-inner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;}.wp-course-hero-kicker{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:950;margin-bottom:18px;}.wp-course-hero h2{margin:0;color:#fff;font-size:clamp(32px,4.6vw,56px);line-height:1.02;letter-spacing:-.055em;font-weight:950;max-width:830px;}.wp-course-hero p{margin:14px 0 0;color:rgba(255,255,255,.86);line-height:1.65;font-size:15px;max-width:780px;}.wp-course-hero-icon{width:76px;height:76px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);flex:0 0 76px;}.wp-course-hero-icon svg,.wp-course-hero-icon [data-lucide]{width:36px!important;height:36px!important;stroke:#fff!important;}.wp-course-card{background:rgba(255,255,255,.92);border:1px solid #e6e9f2;border-radius:28px;padding:24px;box-shadow:0 16px 42px rgba(15,23,42,.06);}.wp-progress-card-modern{display:flex;align-items:center;gap:16px;padding:20px;border-radius:26px;background:linear-gradient(135deg,#fff,#f7f2ff);border:1px solid #e9d5ff;box-shadow:0 14px 36px rgba(88,28,135,.08);}.wp-progress-ring{width:82px;height:82px;flex:0 0 82px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at center,#fff 57%,transparent 59%),conic-gradient(#7c3aed 0 var(--course-progress,0%),#ede9fe var(--course-progress,0%) 100%);box-shadow:0 12px 26px rgba(124,58,237,.14);color:#6d28d9;font-size:19px;font-weight:950;}.wp-progress-info{flex:1;min-width:0;}.wp-progress-info b{display:flex;justify-content:space-between;gap:10px;color:#111827;font-size:16px;margin-bottom:10px;}.wp-progress-info span{color:#64748b;font-size:13px;}.wp-progress-line-modern{height:10px;background:#ede9fe;border-radius:999px;overflow:hidden;margin-top:12px;}.wp-progress-line-modern i{display:block;height:100%;width:var(--course-progress,0%);border-radius:999px;background:linear-gradient(90deg,#2563eb,#9333ea,#a855f7);}.wp-question-card{background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:22px;margin:16px 0;box-shadow:0 14px 34px rgba(15,23,42,.05);}.wp-question-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px;}.wp-question-num{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;flex:0 0 36px;background:#f3e8ff;color:#7c3aed;font-weight:950;}.wp-question-head h3,.wp-question-head b{margin:0;color:#111827;font-size:18px;line-height:1.35;}.wp-option-list{display:grid;gap:10px;}.wp-option-card{position:relative;min-height:56px;display:flex!important;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#f8fafc;border:1px solid #e5e7eb;cursor:pointer;font-weight:850;color:#334155;transition:.18s ease;}.wp-option-card input{width:18px;height:18px;accent-color:#7c3aed;flex:0 0 18px;}.wp-option-card:hover{background:#f5f3ff;border-color:#c4b5fd;transform:translateY(-1px);}.wp-option-card:has(input:checked){background:#f3e8ff;border-color:#a78bfa;color:#5b21b6;box-shadow:0 10px 24px rgba(124,58,237,.10);}.wp-course-btn{width:100%;min-height:56px;border:0;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(90deg,#2563eb,#9333ea);color:#fff!important;font-size:15px;font-weight:950;box-shadow:0 18px 42px rgba(88,28,135,.18);cursor:pointer;text-decoration:none;}.wp-course-btn.is-green{background:linear-gradient(90deg,#10b981,#22c55e);box-shadow:0 18px 42px rgba(16,185,129,.16);}.wp-course-btn.is-light{background:#fff;color:#6d28d9!important;border:1px solid #e9d5ff;box-shadow:0 12px 28px rgba(88,28,135,.08);}.wp-course-btn:disabled{background:#cbd5e1!important;box-shadow:none!important;cursor:not-allowed;color:#fff!important;}.wp-course-btn svg,.wp-course-btn [data-lucide]{width:19px!important;height:19px!important;stroke:currentColor!important;}.wp-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}.wp-module-card{position:relative;overflow:hidden;min-height:255px;border-radius:28px;background:#fff;border:1px solid #e6e9f2;padding:22px;box-shadow:0 16px 42px rgba(15,23,42,.06);display:flex;flex-direction:column;}.wp-module-card:after{content:"";position:absolute;right:-55px;bottom:-60px;width:180px;height:180px;border-radius:999px;background:var(--glow,#dbeafe);filter:blur(22px);opacity:.85;}.wp-module-icon{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:var(--color,#2563eb);color:#fff;box-shadow:0 14px 30px var(--shadow-color,rgba(37,99,235,.22));position:relative;z-index:1;}.wp-module-icon svg,.wp-module-icon [data-lucide]{width:28px!important;height:28px!important;stroke:#fff!important;}.wp-module-card h3{position:relative;z-index:1;margin:20px 0 10px;color:#111827;font-size:20px;letter-spacing:-.025em;}.wp-course-badges{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;}.wp-course-badge{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border-radius:999px;background:#f8fafc;border:1px solid #e6e9f2;color:#64748b;font-size:12px;font-weight:850;}.wp-module-card .wp-course-btn{margin-top:auto;position:relative;z-index:1;}.wp-color-blue{--color:#2563eb;--glow:#dbeafe;--shadow-color:rgba(37,99,235,.24)}.wp-color-purple{--color:#8b5cf6;--glow:#ede9fe;--shadow-color:rgba(139,92,246,.24)}.wp-color-green{--color:#10b981;--glow:#d1fae5;--shadow-color:rgba(16,185,129,.24)}.wp-color-orange{--color:#f97316;--glow:#ffedd5;--shadow-color:rgba(249,115,22,.24)}.wp-video-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,380px);gap:18px;align-items:start;}.wp-video-card{overflow:hidden;padding:0;background:#fff;border-radius:30px;border:1px solid #e6e9f2;box-shadow:0 16px 42px rgba(15,23,42,.06);}.wp-video-head{display:flex;align-items:center;gap:14px;padding:22px 22px 0;}.wp-video-icon{width:50px;height:50px;border-radius:17px;background:#fee2e2;color:#ef4444;display:grid;place-items:center;}.wp-video-frame{margin:18px;border-radius:24px;overflow:hidden;min-height:430px;background:linear-gradient(135deg,#111827,#312e81);display:grid;place-items:center;}.wp-video-frame iframe{width:100%;height:430px;border:0;display:block;}.wp-lesson-content{margin:18px;padding:22px;border-radius:24px;background:#f8fafc;border:1px solid #e6e9f2;line-height:1.65;color:#334155;}.wp-completion-card{margin:18px;padding:20px;border-radius:24px;background:linear-gradient(135deg,#fff,#f8fafc);border:1px solid #e6e9f2;}.wp-completion-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}.wp-completion-icon{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;background:#fff7ed;color:#f97316;flex:0 0 50px;}.wp-completion-icon.done{background:#dcfce7;color:#16a34a;}.wp-moodle-check{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid #e6e9f2;font-weight:850;color:#334155;margin-bottom:12px;}.wp-moodle-check input{width:18px;height:18px;accent-color:#16a34a;}.wp-lesson-list{display:grid;gap:10px;}.wp-lesson-row{display:flex;align-items:center;gap:13px;padding:14px;border-radius:20px;background:#fff;border:1px solid #e6e9f2;color:#334155;transition:.18s ease;}.wp-lesson-row.active{border-color:#a78bfa;background:#f5f3ff;}.wp-lesson-row.done{border-color:#bbf7d0;background:#f0fdf4;}.wp-lesson-row.locked{opacity:.72;background:#f8fafc;cursor:not-allowed;}.wp-lesson-num{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#eef2ff;color:#4f46e5;font-weight:950;flex:0 0 34px;}.wp-lesson-row.done .wp-lesson-num{background:#dcfce7;color:#16a34a;}.wp-lesson-status{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:#64748b;font-size:13px;font-weight:850;white-space:nowrap;}.wp-result-hero{border-radius:34px;padding:34px;background:linear-gradient(135deg,#16a34a,#2563eb);color:#fff;box-shadow:0 24px 70px rgba(15,23,42,.14);text-align:center;margin-bottom:22px;}.wp-result-hero.failed{background:linear-gradient(135deg,#ef4444,#f97316);}.wp-result-hero h2{margin:0;color:#fff;font-size:34px;letter-spacing:-.035em;}.wp-result-score{font-size:72px;line-height:1;font-weight:950;margin:16px 0;letter-spacing:-.06em;}.wp-review-card.correct{background:#f0fdf4;border-color:#bbf7d0;}.wp-review-card.wrong{background:#fff7f7;border-color:#fecaca;}.wp-review-status{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:950;}.wp-review-status.correct{background:#dcfce7;color:#15803d;}.wp-review-status.wrong{background:#fee2e2;color:#dc2626;}.wp-answer-box{border-radius:18px;padding:14px 16px;margin-top:12px;line-height:1.55;}.wp-answer-box.user.correct{background:#dcfce7;color:#166534;}.wp-answer-box.user.wrong{background:#fee2e2;color:#991b1b;}.wp-answer-box.correct-answer{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}.wp-cert-wrap{max-width:1080px;margin:0 auto;}.certificate-modern{margin:0 auto 24px!important;}.certificate-actions{display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:34px;}@media(hover:hover){.wp-course-back:hover,.wp-course-btn:hover,.wp-module-card:hover,.wp-lesson-row:not(.locked):hover{transform:translateY(-2px)}.wp-module-card:hover,.wp-question-card:hover,.wp-course-card:hover,.wp-video-card:hover{box-shadow:0 24px 60px rgba(15,23,42,.10);border-color:#ddd6fe;}}@media(max-width:1120px){.wp-video-layout{grid-template-columns:1fr}.wp-module-grid{grid-template-columns:1fr}.wp-course-hero-inner{align-items:flex-start}.wp-course-hero-icon{display:none}}@media(max-width:760px){.wp-course-topbar-inner,.wp-course-steps,.wp-course-main{width:min(100%,calc(100vw - 24px));}.wp-course-topbar-inner{min-height:74px}.wp-course-title-wrap h1{font-size:21px}.wp-course-title-wrap p{max-width:54vw}.wp-course-top-chip{display:none}.wp-course-steps{display:flex;overflow-x:auto;gap:10px;padding:14px 0;scroll-snap-type:x mandatory}.wp-course-step{min-width:170px;scroll-snap-align:start}.wp-course-main{padding:20px 0 34px}.wp-course-hero{border-radius:26px;padding:22px;margin-bottom:16px}.wp-course-hero h2{font-size:34px;line-height:1.04}.wp-course-hero p{font-size:14px}.wp-course-card,.wp-question-card{border-radius:24px;padding:18px}.wp-progress-card-modern{align-items:flex-start;flex-direction:column}.wp-video-frame{min-height:230px;margin:14px;border-radius:20px}.wp-video-frame iframe{height:230px}.wp-lesson-content,.wp-completion-card{margin:14px;padding:16px}.wp-lesson-row{align-items:flex-start;flex-wrap:wrap}.wp-lesson-status{margin-left:47px}.wp-result-score{font-size:52px}.wp-result-hero h2{font-size:27px}.certificate-actions{flex-direction:column}.certificate-actions .wp-course-btn{width:100%!important;max-width:none!important}}@media(max-width:420px){.wp-course-back{width:40px;height:40px}.wp-course-hero h2{font-size:30px}.wp-question-head h3,.wp-question-head b{font-size:16px}.wp-course-btn{font-size:14px}}
+</style>
+@endonce
+
 @php
-    $moduleSlug = $moduleSlug ?? $module['slug'];
-    $currentLessonNumber = $lessonNumber ?? ($index + 1);
-
-    $totalLessons = count($module['lessons']);
-    $completedCount = count($completed);
-    $isCompleted = in_array($currentLessonNumber, $completed);
-
-    $progressPercent = $totalLessons > 0
-        ? ($completedCount / $totalLessons) * 100
-        : 0;
-
-    $lessonTitle = $lesson['title'] ?? 'Pelajaran ' . $currentLessonNumber;
-    $lessonDuration = $lesson['duration'] ?? '15 menit';
-    $lessonYoutube = $lesson['youtube'] ?? null;
+$moduleSlug = $moduleSlug ?? $module['slug'];
+$currentLessonNumber = $lessonNumber ?? ($index + 1);
+$totalLessons = count($module['lessons']);
+$completedCount = count($completed);
+$isCompleted = in_array($currentLessonNumber, $completed);
+$progressPercent = $totalLessons > 0 ? round(($completedCount / $totalLessons) * 100) : 0;
+$lessonTitle = $lesson['title'] ?? 'Pelajaran ' . $currentLessonNumber;
+$lessonDuration = $lesson['duration'] ?? '15 menit';
+$lessonYoutube = $lesson['youtube'] ?? null;
+$step1='is-done'; $step2='is-active'; $step3=''; $step4='';
 @endphp
-
-<header class="header">
-    <a class="back" href="{{ route('courses.modules') }}">‹</a>
-    <div>
-        <h1>Pelatihan AI</h1>
-        <p>{{ $module['title'] }}</p>
-    </div>
-</header>
-
-<section class="progress-steps">
-    <div class="step done">
-        <div class="circle">✓</div>
-        <span>Assessment</span>
-    </div>
-
-    <div class="step active">
-        <div class="circle">2</div>
-        <span>Modul</span>
-    </div>
-
-    <div class="step">
-        <div class="circle">3</div>
-        <span>Kuis</span>
-    </div>
-
-    <div class="step">
-        <div class="circle">4</div>
-        <span>Sertifikat</span>
+<main class="wp-course-page">
+<header class="wp-course-topbar"><div class="wp-course-topbar-inner"><div class="wp-course-title-wrap"><a class="wp-course-back" href="{{ route('courses.modules') }}">‹</a><div><h1>Pelatihan AI</h1><p>{{ $module['title'] }}</p></div></div><div class="wp-course-top-chip"><i data-lucide="monitor-play"></i>Pelajaran Aktif</div></div></header>
+<section class="wp-course-steps-wrap">
+    <div class="wp-course-steps">
+        <div class="wp-course-step {{ $step1 ?? '' }}"><span class="wp-course-step-num">{!! ($step1 ?? '') === 'is-done' ? '<i data-lucide="check"></i>' : '1' !!}</span><div><b>Assessment</b><span>Rekomendasi awal</span></div></div>
+        <div class="wp-course-step {{ $step2 ?? '' }}"><span class="wp-course-step-num">{!! ($step2 ?? '') === 'is-done' ? '<i data-lucide="check"></i>' : '2' !!}</span><div><b>Modul</b><span>Materi belajar</span></div></div>
+        <div class="wp-course-step {{ $step3 ?? '' }}"><span class="wp-course-step-num">{!! ($step3 ?? '') === 'is-done' ? '<i data-lucide="check"></i>' : '3' !!}</span><div><b>Kuis</b><span>Uji pemahaman</span></div></div>
+        <div class="wp-course-step {{ $step4 ?? '' }}"><span class="wp-course-step-num">{!! ($step4 ?? '') === 'is-done' ? '<i data-lucide="check"></i>' : '4' !!}</span><div><b>Sertifikat</b><span>Bukti selesai</span></div></div>
     </div>
 </section>
-
-<main class="container">
-    <section class="card progress-card">
-        <div style="display:flex;justify-content:space-between">
-            <span>Progress Pelajaran</span>
-            <b style="color:var(--blue)">
-                {{ $completedCount }}/{{ $totalLessons }}
-            </b>
-        </div>
-
-        <div class="progress-line" style="margin-top:12px">
-            <span style="width:{{ $progressPercent }}%"></span>
-        </div>
-    </section>
-
-    <article class="card video-card">
-        <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
-            <span style="color:#ef4444">▣</span>
-
-            <div>
-                <h3 style="margin:0">{{ $lessonTitle }}</h3>
-                <p style="margin:4px 0;color:#64748b">
-                    {{ $lessonDuration }}
-                </p>
-            </div>
-        </div>
-
-        <div class="video-frame">
-            @if($lessonYoutube)
-                <iframe
-                    src="{{ $lessonYoutube }}"
-                    title="{{ $lessonTitle }}"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                ></iframe>
-            @else
-                <div style="color:white;text-align:center;padding:40px">
-                    <h3>Video belum tersedia</h3>
-                    <p>Materi tetap bisa dipelajari melalui ringkasan di bawah.</p>
-                </div>
-            @endif
-        </div>
-
-        <div class="lesson-content" style="margin-top:14px">
-            <h3 style="margin-top:0">
-                Materi {{ $lessonTitle }}
-            </h3>
-
-            <p>
-                Pelajari video di atas sampai selesai, lalu baca ringkasan berikut agar pemahaman materi lebih kuat.
-            </p>
-
-            <ul>
-                <li>Pahami konsep utama dari materi.</li>
-                <li>Catat istilah penting yang muncul pada video.</li>
-                <li>Praktikkan langsung di komputer atau HP Anda.</li>
-                <li>Jika sudah selesai, centang konfirmasi untuk membuka tombol lanjut.</li>
-            </ul>
-        </div>
-
-        <section class="moodle-completion-card" style="margin-top:16px">
-            <div class="moodle-status-row">
-                <div class="moodle-status-icon {{ $isCompleted ? 'done' : 'locked' }}">
-                    {{ $isCompleted ? '✓' : '!' }}
-                </div>
-
-                <div>
-                    <h3 style="margin:0 0 6px">
-                        {{ $isCompleted ? 'Aktivitas Selesai' : 'Selesaikan Aktivitas Ini' }}
-                    </h3>
-
-                    <p style="margin:0;color:#64748b">
-                        @if($isCompleted)
-                            Pelajaran ini sudah selesai. Anda bisa lanjut ke pelajaran berikutnya.
-                        @else
-                            Seperti Moodle, pelajaran berikutnya masih terkunci sampai materi ini selesai.
-                        @endif
-                    </p>
-                </div>
-            </div>
-
-            @if(!$isCompleted)
-                <form
-                    method="POST"
-                    action="{{ route('courses.lesson.complete', [$moduleSlug, $currentLessonNumber]) }}"
-                    class="moodle-complete-form"
-                >
-                    @csrf
-
-                    <label class="moodle-check">
-                        <input
-                            type="checkbox"
-                            name="moodle_confirm"
-                            value="1"
-                            id="moodleConfirm"
-                        >
-
-                        <span>
-                            Saya sudah menonton video dan memahami materi ini.
-                        </span>
-                    </label>
-
-                    <button
-                        class="full-btn green moodle-next-btn"
-                        id="moodleNextBtn"
-                        type="submit"
-                        disabled
-                    >
-                        ✓ Tandai Selesai & Lanjut
-                    </button>
-                </form>
-            @else
-                @if(isset($module['lessons'][$currentLessonNumber]))
-                    <a
-                        href="{{ route('courses.lesson', [$moduleSlug, $currentLessonNumber + 1]) }}"
-                        class="full-btn blue"
-                    >
-                        Lanjut ke Pelajaran Berikutnya
-                    </a>
-                @else
-                    <a
-                        href="{{ route('courses.quiz') }}"
-                        class="full-btn blue"
-                    >
-                        Lanjut ke Kuis
-                    </a>
-                @endif
-            @endif
-        </section>
-    </article>
-
-    <section class="card lesson-list">
-        <h3 style="margin-top:0">📖 Daftar Pelajaran</h3>
-
-        @foreach($module['lessons'] as $i => $item)
-            @php
-                $num = $i + 1;
-                $isDone = in_array($num, $completed);
-                $isActive = $num === $currentLessonNumber;
-                $isUnlocked = $num === 1 || in_array($num - 1, $completed);
-            @endphp
-
-            @if($isUnlocked)
-                <a
-                    class="lesson-row {{ $isDone ? 'done' : '' }} {{ $isActive ? 'active' : '' }}"
-                    href="{{ route('courses.lesson', [$moduleSlug, $num]) }}"
-                >
-                    <span class="num">
-                        {{ $isDone ? '✓' : $num }}
-                    </span>
-
-                    <div>
-                        <b>{{ $item['title'] }}</b>
-                        <p style="margin:4px 0;color:#64748b">
-                            {{ $item['duration'] }}
-                        </p>
-                    </div>
-
-                    <span style="margin-left:auto;color:#64748b">
-                        @if($isDone)
-                            Selesai
-                        @elseif($isActive)
-                            Dipelajari
-                        @else
-                            Terbuka
-                        @endif
-                    </span>
-                </a>
-            @else
-                <div class="lesson-row locked">
-                    <span class="num">🔒</span>
-
-                    <div>
-                        <b>{{ $item['title'] }}</b>
-                        <p style="margin:4px 0;color:#64748b">
-                            {{ $item['duration'] }}
-                        </p>
-                    </div>
-
-                    <span style="margin-left:auto;color:#94a3b8">
-                        Terkunci
-                    </span>
-                </div>
-            @endif
-        @endforeach
-    </section>
-</main>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const checkbox = document.getElementById('moodleConfirm');
-        const button = document.getElementById('moodleNextBtn');
-
-        if (!checkbox || !button) {
-            return;
-        }
-
-        const toggleButton = () => {
-            button.disabled = !checkbox.checked;
-
-            if (checkbox.checked) {
-                button.classList.add('green');
-            } else {
-                button.classList.remove('green');
-            }
-        };
-
-        checkbox.addEventListener('change', toggleButton);
-        toggleButton();
-    });
-</script>
+<section class="wp-course-main"><section class="wp-progress-card-modern" style="--course-progress: {{ $progressPercent }}%"><div class="wp-progress-ring">{{ $progressPercent }}%</div><div class="wp-progress-info"><b><span>Progress Pelajaran</span><span>{{ $completedCount }}/{{ $totalLessons }}</span></b><span>Selesaikan materi ini untuk membuka pelajaran berikutnya.</span><div class="wp-progress-line-modern"><i></i></div></div></section>
+<div class="wp-video-layout" style="margin-top:18px"><article class="wp-video-card"><div class="wp-video-head"><div class="wp-video-icon"><i data-lucide="monitor-play"></i></div><div><h2 style="margin:0;color:#111827">{{ $lessonTitle }}</h2><p style="margin:5px 0 0;color:#64748b">{{ $lessonDuration }}</p></div></div><div class="wp-video-frame">@if($lessonYoutube)<iframe src="{{ $lessonYoutube }}" title="{{ $lessonTitle }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>@else<div style="color:white;text-align:center;padding:40px"><h3>Video belum tersedia</h3><p>Materi tetap bisa dipelajari melalui ringkasan di bawah.</p></div>@endif</div><div class="wp-lesson-content"><h3 style="margin-top:0">Ringkasan Materi</h3><p>Pelajari video di atas sampai selesai, lalu baca ringkasan berikut agar pemahaman materi lebih kuat.</p><ul><li>Pahami konsep utama dari materi.</li><li>Catat istilah penting yang muncul pada video.</li><li>Praktikkan langsung di komputer atau HP Anda.</li><li>Jika sudah selesai, centang konfirmasi untuk membuka tombol lanjut.</li></ul></div><section class="wp-completion-card"><div class="wp-completion-row"><div class="wp-completion-icon {{ $isCompleted ? 'done' : '' }}">@if($isCompleted)<i data-lucide="check"></i>@else<i data-lucide="lock-keyhole"></i>@endif</div><div><h3 style="margin:0 0 6px;color:#111827">{{ $isCompleted ? 'Aktivitas Selesai' : 'Selesaikan Aktivitas Ini' }}</h3><p style="margin:0;color:#64748b;line-height:1.55">@if($isCompleted) Pelajaran ini sudah selesai. Anda bisa lanjut ke pelajaran berikutnya. @else Pelajaran berikutnya masih terkunci sampai materi ini selesai. @endif</p></div></div>@if(!$isCompleted)<form method="POST" action="{{ route('courses.lesson.complete', [$moduleSlug, $currentLessonNumber]) }}">@csrf<label class="wp-moodle-check"><input type="checkbox" name="moodle_confirm" value="1" id="moodleConfirm"><span>Saya sudah menonton video dan memahami materi ini.</span></label><button class="wp-course-btn is-green" id="moodleNextBtn" type="submit" disabled><i data-lucide="check-circle"></i>Tandai Selesai & Lanjut</button></form>@else @if(isset($module['lessons'][$currentLessonNumber]))<a href="{{ route('courses.lesson', [$moduleSlug, $currentLessonNumber + 1]) }}" class="wp-course-btn"><i data-lucide="arrow-right-circle"></i>Lanjut ke Pelajaran Berikutnya</a>@else<a href="{{ route('courses.quiz') }}" class="wp-course-btn"><i data-lucide="clipboard-check"></i>Lanjut ke Kuis</a>@endif @endif</section></article>
+<aside class="wp-course-card"><h3 style="display:flex;align-items:center;gap:8px"><i data-lucide="book-open"></i> Daftar Pelajaran</h3><div class="wp-lesson-list">@foreach($module['lessons'] as $i => $item)@php $num=$i+1; $isDone=in_array($num,$completed); $isActive=$num===$currentLessonNumber; $isUnlocked=$num===1 || in_array($num-1,$completed); @endphp @if($isUnlocked)<a class="wp-lesson-row {{ $isDone ? 'done' : '' }} {{ $isActive ? 'active' : '' }}" href="{{ route('courses.lesson', [$moduleSlug, $num]) }}"><span class="wp-lesson-num">@if($isDone)<i data-lucide="check"></i>@else{{ $num }}@endif</span><div><b>{{ $item['title'] }}</b><p style="margin:4px 0 0;color:#64748b">{{ $item['duration'] }}</p></div><span class="wp-lesson-status">@if($isDone)<i data-lucide="check-circle"></i>Selesai @elseif($isActive)<i data-lucide="play-circle"></i>Dipelajari @else<i data-lucide="unlock"></i>Terbuka @endif</span></a>@else<div class="wp-lesson-row locked"><span class="wp-lesson-num"><i data-lucide="lock"></i></span><div><b>{{ $item['title'] }}</b><p style="margin:4px 0 0;color:#64748b">{{ $item['duration'] }}</p></div><span class="wp-lesson-status"><i data-lucide="lock"></i>Terkunci</span></div>@endif @endforeach</div></aside></div></section></main>
+<script>document.addEventListener('DOMContentLoaded',function(){const c=document.getElementById('moodleConfirm');const b=document.getElementById('moodleNextBtn');if(!c||!b)return;const t=()=>{b.disabled=!c.checked};c.addEventListener('change',t);t();});</script>
 @endsection

@@ -256,7 +256,7 @@ class CourseController extends Controller
 
     public function quizResult(QuizAttempt $attempt)
     {
-        abort_if($attempt->user_id !== auth()->id(), 403);
+        abort_if((int) $attempt->user_id !== (int) auth()->id(), 403);
 
         $result = session('quiz_result_' . $attempt->id);
 

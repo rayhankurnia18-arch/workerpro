@@ -1,0 +1,77 @@
+[13-May-2026 16:32:18 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[13-May-2026 16:32:36 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[13-May-2026 16:32:52 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[13-May-2026 16:33:03 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[13-May-2026 16:33:11 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[13-May-2026 16:48:34 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[15-May-2026 14:10:56 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[16-May-2026 14:43:37 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[16-May-2026 14:46:57 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[16-May-2026 15:53:01 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22
+[16-May-2026 15:54:37 UTC] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.4.0". You are running 8.2.30. in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/autoload_real.php(25): require()
+#1 /home/workerpr/workerpro-app/workerpro-baru/vendor/autoload.php(22): ComposerAutoloaderInit74199c0a3889e8d1256a25f93805ef56::getLoader()
+#2 /home/workerpr/workerpro-app/workerpro-baru/artisan(10): require('/home/workerpr/...')
+#3 {main}
+  thrown in /home/workerpr/workerpro-app/workerpro-baru/vendor/composer/platform_check.php on line 22

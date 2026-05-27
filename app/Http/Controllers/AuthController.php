@@ -59,16 +59,14 @@ class AuthController extends Controller
         }
 
         if (!$user->email_verified_at) {
-            $this->sendVerificationEmail($user);
-
             return back()
                 ->withErrors([
-                    'login' => 'Akun belum diverifikasi. Link verifikasi baru sudah dikirim ke email Gmail Anda.',
+                    'login' => 'Akun belum diverifikasi. Silakan cek email verifikasi yang dikirim saat membuat akun.',
                 ])
                 ->withInput();
         }
 
-        Auth::login($user, true);
+        Auth::login($user, false);
 
         $request->session()->regenerate();
 
@@ -117,6 +115,9 @@ class AuthController extends Controller
     {
         return Socialite::driver('google')
             ->stateless()
+            ->with([
+                'prompt' => 'select_account',
+            ])
             ->redirect();
     }
 
@@ -146,19 +147,16 @@ class AuthController extends Controller
                     'phone' => null,
                     'password' => Hash::make(Str::random(32)),
                     'skills' => [],
+                    'email_verified_at' => now(),
                 ]);
             } else {
-                if (!$user->name) {
-                    $user->name = $googleUser->getName() ?: 'User Google';
-                    $user->save();
-                }
+                $user->forceFill([
+                    'name' => $user->name ?: ($googleUser->getName() ?: 'User Google'),
+                    'email_verified_at' => $user->email_verified_at ?: now(),
+                ])->save();
             }
 
-            $user->forceFill([
-                'email_verified_at' => now(),
-            ])->save();
-
-            Auth::login($user, true);
+            Auth::login($user, false);
 
             $request->session()->regenerate();
 
@@ -256,14 +254,6 @@ class AuthController extends Controller
                 ->withInput();
         }
 
-        if (!$user->email_verified_at) {
-            $this->sendVerificationEmail($user);
-
-            return redirect()
-                ->route('login')
-                ->with('success', 'Akun belum diverifikasi. Link verifikasi baru sudah dikirim ke Gmail Anda.');
-        }
-
         $token = Str::random(64);
 
         DB::table('password_reset_tokens')->updateOrInsert(
@@ -310,7 +300,46 @@ class AuthController extends Controller
                 ]);
         }
 
-        return view('auth.reset-password', compact('token', 'email'));
+        $resetData = DB::table('password_reset_tokens')
+            ->where('email', $email)
+            ->first();
+
+        if (!$resetData) {
+            return redirect()
+                ->route('forgot')
+                ->withErrors([
+                    'contact' => 'Token reset password tidak ditemukan. Silakan minta link baru.',
+                ]);
+        }
+
+        $tokenExpired = Carbon::parse($resetData->created_at)
+            ->addMinutes(60)
+            ->isPast();
+
+        if ($tokenExpired) {
+            DB::table('password_reset_tokens')
+                ->where('email', $email)
+                ->delete();
+
+            return redirect()
+                ->route('forgot')
+                ->withErrors([
+                    'contact' => 'Link reset password sudah kedaluwarsa. Silakan minta link baru.',
+                ]);
+        }
+
+        if (!Hash::check($token, $resetData->token)) {
+            return redirect()
+                ->route('forgot')
+                ->withErrors([
+                    'contact' => 'Token reset password tidak valid.',
+                ]);
+        }
+
+        return view('auth.reset-password', [
+            'token' => $token,
+            'email' => $email,
+        ]);
     }
 
     public function updatePassword(Request $request)
