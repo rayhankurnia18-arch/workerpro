@@ -8,7 +8,8 @@ return [
     |--------------------------------------------------------------------------
     |
     | File ini digunakan untuk menyimpan konfigurasi layanan pihak ketiga,
-    | seperti Mailgun, Postmark, AWS, Slack, Google OAuth, dan lainnya.
+    | seperti Mailgun, Postmark, AWS, Slack, Google OAuth, Midtrans, OpenAI,
+    | Groq, dan lainnya.
     |
     */
 
@@ -37,6 +38,22 @@ return [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
+    'midtrans' => [
+        'server_key' => env('MIDTRANS_SERVER_KEY'),
+        'client_key' => env('MIDTRANS_CLIENT_KEY'),
+        'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
+    ],
+
+    'openai' => [
+        'api_key' => env('OPENAI_API_KEY'),
+        'model' => env('OPENAI_MODEL', 'gpt-4o-mini'),
+    ],
+
+    'groq' => [
+        'api_key' => env('GROQ_API_KEY'),
+        'model' => env('GROQ_MODEL', 'llama-3.1-8b-instant'),
     ],
 
 ];

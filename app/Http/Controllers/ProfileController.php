@@ -71,16 +71,42 @@ class ProfileController extends Controller
     public function addSkill(Request $request)
     {
         $request->validate([
-            'skill' => ['required', 'string', 'max:40']
+            'skill' => ['required', 'string', 'max:40'],
+            'mode' => ['nullable', 'string', 'in:add,remove'],
         ]);
 
         $user = auth()->user();
 
-        $skills = $user->skills ?: [];
-        $skills[] = $request->skill;
+        $skill = trim($request->skill);
+        $mode = $request->input('mode', 'add');
+
+        $skills = collect($user->skills ?: [])
+            ->map(fn ($item) => trim((string) $item))
+            ->filter()
+            ->values();
+
+        if ($mode === 'remove') {
+            $skills = $skills
+                ->reject(fn ($item) => mb_strtolower($item) === mb_strtolower($skill))
+                ->values();
+
+            $user->update([
+                'skills' => $skills->all(),
+            ]);
+
+            return redirect()
+                ->route('profile.show')
+                ->with('success', 'Skill berhasil dihapus.');
+        }
+
+        $exists = $skills->contains(fn ($item) => mb_strtolower($item) === mb_strtolower($skill));
+
+        if (!$exists) {
+            $skills->push($skill);
+        }
 
         $user->update([
-            'skills' => array_values(array_unique($skills))
+            'skills' => $skills->values()->all(),
         ]);
 
         return redirect()

@@ -5,6 +5,7 @@
 @section('content')
 @php
     $skills = $user->skills ?: [];
+    $skillLookup = collect($skills)->map(fn($skill) => mb_strtolower(trim($skill)))->toArray();
     $skillCount = count($skills);
     $phoneDisplay = '-';
 
@@ -144,6 +145,66 @@ html,body{overflow-x:hidden !important;background:#f6f7fb !important;}
 @media(hover:hover){.wp-profile-back:hover,.wp-profile-edit-btn:hover,.wp-skill-suggest-btn:hover,.wp-admin-action:hover,.wp-logout-btn:hover{transform:translateY(-2px)}.wp-admin-action:hover{border-color:#ddd6fe;box-shadow:0 18px 44px rgba(15,23,42,.08)}}
 @media(max-width:1180px){.wp-profile-hero-top{flex-direction:column}.wp-profile-ready{width:100%}.wp-profile-grid{grid-template-columns:1fr}.wp-admin-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.wp-admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.wp-profile-shell,.wp-profile-header-inner{width:min(100%,calc(100vw - 24px));}.wp-profile-header-inner{height:68px}.wp-profile-header h1{font-size:19px}.wp-profile-header p{font-size:12px}.wp-profile-edit-btn{padding:0 12px;font-size:13px}.wp-profile-main{padding:18px 0 28px}.wp-profile-hero{padding:22px;border-radius:28px}.wp-profile-identity{align-items:flex-start;gap:14px}.wp-profile-avatar,.wp-profile-avatar-img{width:72px;height:72px;border-radius:22px;flex-basis:72px}.wp-profile-name{font-size:30px}.wp-profile-bio{font-size:14px}.wp-profile-stats{grid-template-columns:1fr;gap:10px;margin-top:20px}.wp-profile-stat{min-height:88px}.wp-profile-card{border-radius:24px;padding:18px}.wp-profile-card-head{align-items:flex-start;flex-direction:column}.wp-skill-input-row{grid-template-columns:1fr 50px}.wp-admin-actions,.wp-admin-summary{grid-template-columns:1fr}.wp-history-item{align-items:flex-start}.wp-history-badge{margin-left:0}.wp-profile-grid{gap:14px}.wp-contact-item{align-items:flex-start}.wp-profile-back{width:38px;height:38px}.wp-profile-title-wrap{gap:10px}}
+
+/* =========================================================
+   wp-v51-profile-skill-delete-fix-20260528
+   Skill bisa dihapus.
+   - Default suggestion akan muncul lagi setelah dihapus.
+   - Skill custom yang diketik user hilang dan tidak masuk saran.
+   ========================================================= */
+.wp-skill-remove-form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
+
+.wp-skill-remove-chip {
+    border: 1px solid #bfdbfe;
+    background: #eef4ff;
+    color: #4f46e5;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: .18s ease;
+}
+
+.wp-skill-remove-chip span:first-child {
+    line-height: 1;
+}
+
+.wp-skill-remove-x {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(79, 70, 229, .10);
+    color: #4f46e5;
+    font-size: 15px;
+    font-weight: 950;
+    line-height: 1;
+}
+
+.wp-skill-remove-chip:hover {
+    border-color: #fecaca;
+    background: #fff1f2;
+    color: #dc2626;
+    transform: translateY(-1px);
+}
+
+.wp-skill-remove-chip:hover .wp-skill-remove-x {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.wp-skill-remove-chip:active {
+    transform: scale(.98);
+}
+
+/* marker: wp-v51-profile-skill-delete-fix-20260528 */
+
 </style>
 
 <header class="wp-profile-header">
@@ -362,7 +423,15 @@ html,body{overflow-x:hidden !important;background:#f6f7fb !important;}
                 @if(count($skills))
                     <div class="wp-skill-list">
                         @foreach($skills as $skill)
-                            <span class="wp-skill-chip">{{ $skill }}</span>
+                            <form method="POST" action="{{ route('profile.skill.add') }}" class="wp-skill-remove-form">
+                                @csrf
+                                <input type="hidden" name="mode" value="remove">
+                                <input type="hidden" name="skill" value="{{ $skill }}">
+                                <button type="submit" class="wp-skill-chip wp-skill-remove-chip" title="Hapus {{ $skill }}">
+                                    <span>{{ $skill }}</span>
+                                    <span class="wp-skill-remove-x" aria-hidden="true">×</span>
+                                </button>
+                            </form>
                         @endforeach
                     </div>
                 @else
@@ -373,9 +442,10 @@ html,body{overflow-x:hidden !important;background:#f6f7fb !important;}
 
                 <div class="wp-skill-suggestions">
                     @foreach($profileSkillSuggestions as $skill)
-                        @if(!in_array($skill, $skills))
+                        @if(!in_array(mb_strtolower($skill), $skillLookup))
                             <form method="POST" action="{{ route('profile.skill.add') }}" class="wp-skill-form">
                                 @csrf
+                                <input type="hidden" name="mode" value="add">
                                 <input type="hidden" name="skill" value="{{ $skill }}">
                                 <button type="submit" class="wp-skill-suggest-btn">+ {{ $skill }}</button>
                             </form>
@@ -385,6 +455,7 @@ html,body{overflow-x:hidden !important;background:#f6f7fb !important;}
 
                 <form method="POST" action="{{ route('profile.skill.add') }}" class="wp-skill-input-row">
                     @csrf
+                    <input type="hidden" name="mode" value="add">
                     <input name="skill" placeholder="Tambah skill baru">
                     <button type="submit">+</button>
                 </form>

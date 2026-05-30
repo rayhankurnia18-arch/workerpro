@@ -9052,3 +9052,729 @@ button[type="button"].toggle-password,
 
 /* marker: wp-v45-toast-visible-fix-20260527 */
 
+/* =========================================================
+   wp-v50-navbar-active-shadow-fix-20260528
+   FIX KHUSUS: ACTIVE NAVBAR SHADOW/BACKGROUND OFFSIDE
+   Hanya membenahi highlight biru di bottom navbar.
+   Tidak mengubah UI/section lain.
+   ========================================================= */
+
+.bottom-nav {
+  overflow: hidden !important;
+}
+
+.bottom-nav .nav-item,
+.bottom-nav a {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.bottom-nav .nav-item.active,
+.bottom-nav a.active,
+.bottom-nav .nav-item[aria-current="page"],
+.bottom-nav a[aria-current="page"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.bottom-nav .nav-item.active::before,
+.bottom-nav a.active::before,
+.bottom-nav .nav-item[aria-current="page"]::before,
+.bottom-nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 58px;
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  background: rgba(37, 99, 235, 0.08);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bottom-nav .nav-item.active .nav-icon,
+.bottom-nav a.active .nav-icon,
+.bottom-nav .nav-item[aria-current="page"] .nav-icon,
+.bottom-nav a[aria-current="page"] .nav-icon {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #2563eb !important;
+}
+
+.bottom-nav .nav-item.active span,
+.bottom-nav a.active span,
+.bottom-nav .nav-item[aria-current="page"] span,
+.bottom-nav a[aria-current="page"] span {
+  color: #2563eb !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 720px) {
+  .bottom-nav .nav-item.active::before,
+  .bottom-nav a.active::before,
+  .bottom-nav .nav-item[aria-current="page"]::before,
+  .bottom-nav a[aria-current="page"]::before {
+    top: 8px;
+    width: 52px;
+    height: 42px;
+    border-radius: 17px;
+  }
+}
+
+/* marker: wp-v50-navbar-active-shadow-fix-20260528 */
+
+/* =========================================================
+   wp-v52-mobile-feature-card-spacing-20260529
+   FIX KHUSUS MOBILE: jarak teks fitur utama
+   Tidak mengubah layout desktop.
+   ========================================================= */
+@media (max-width: 720px) {
+  .feature-card {
+    min-height: 166px !important;
+    padding: 18px 18px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .feature-card h3 {
+    margin: 0 0 8px !important;
+    line-height: 1.25 !important;
+  }
+
+  .feature-card p {
+    margin: 0 0 14px !important;
+    line-height: 1.55 !important;
+    font-size: 13px !important;
+  }
+
+  .feature-card a,
+  .feature-card .feature-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-top: auto !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+  }
+}
+
+/* marker: wp-v52-mobile-feature-card-spacing-20260529 */
+
+/* =========================================================
+   wp-v53-ai-navbar-css-20260529
+   NAVBAR AI MENU - 6 ITEM
+   Khusus menyesuaikan bottom navbar setelah menu AI ditambahkan.
+   ========================================================= */
+
+.bottom-nav {
+  grid-template-columns: repeat(6, 1fr) !important;
+}
+
+.bottom-nav .nav-item,
+.bottom-nav a {
+  font-size: 11px !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+}
+
+.bottom-nav .nav-item span:last-child,
+.bottom-nav a span:last-child {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.bottom-nav .nav-icon {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.bottom-nav .nav-icon svg,
+.bottom-nav .nav-icon [data-lucide] {
+  width: 22px !important;
+  height: 22px !important;
+  stroke-width: 2.2 !important;
+}
+
+@media (max-width: 720px) {
+  .bottom-nav {
+    height: 76px !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+
+  .bottom-nav .nav-item,
+  .bottom-nav a {
+    height: 76px !important;
+    font-size: 10.5px !important;
+    gap: 4px !important;
+    padding: 0 2px !important;
+  }
+
+  .bottom-nav .nav-icon {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .bottom-nav .nav-icon svg,
+  .bottom-nav .nav-icon [data-lucide] {
+    width: 21px !important;
+    height: 21px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .bottom-nav .nav-item,
+  .bottom-nav a {
+    font-size: 10px !important;
+  }
+
+  .bottom-nav .nav-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .bottom-nav .nav-icon svg,
+  .bottom-nav .nav-icon [data-lucide] {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+/* marker: wp-v53-ai-navbar-css-20260529 */
+
+/* =========================================================
+   wp-v54-ai-chat-blank-page-fix-20260529
+   FIX AI CHAT BLANK PAGE + NAVBAR 6 MENU
+   Tambahan aman: tidak menghapus CSS lama, hanya override.
+   ========================================================= */
+
+/* Navbar sekarang ada 6 item: Beranda, Pelatihan, Kerja, Jaminan, AI, Profil */
+.bottom-nav {
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  height: 76px !important;
+  z-index: 99999 !important;
+}
+
+.bottom-nav .nav-item,
+.bottom-nav a {
+  min-width: 0 !important;
+  height: 76px !important;
+  font-size: 11px !important;
+  gap: 4px !important;
+  padding: 0 2px !important;
+}
+
+.bottom-nav .nav-item span:last-child,
+.bottom-nav a span:last-child {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.bottom-nav .nav-icon,
+.bottom-nav .nav-icon svg,
+.bottom-nav .nav-icon [data-lucide] {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* Paksa halaman AI tampil, karena animasi lama bisa bikin blank sampai inspect dibuka */
+body:has(.ai-chat-page) {
+  background: #f6f7f9 !important;
+  padding-bottom: 86px !important;
+  overflow-x: hidden !important;
+}
+
+body:has(.ai-chat-page) .container {
+  display: block !important;
+  width: 100% !important;
+  min-height: calc(100vh - 86px) !important;
+  padding: 24px 18px 110px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+.ai-chat-page,
+.ai-chat-page *,
+.ai-chat-head,
+.ai-chat-box,
+.ai-chat-form {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+
+.ai-chat-page {
+  display: block !important;
+  transform: none !important;
+  animation: none !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+.ai-chat-page .ai-chat-head {
+  display: flex !important;
+}
+
+.ai-chat-page .ai-chat-box {
+  display: flex !important;
+}
+
+.ai-chat-page .ai-chat-form {
+  display: flex !important;
+}
+
+/* Override class animasi mobile lama yang kadang bikin konten tidak muncul */
+html.wp-mobile-anim-prep body.wp-alive-page .ai-chat-page,
+html.wp-mobile-anim-prep:not(.wp-mobile-anim-ready) body.wp-alive-page .ai-chat-page,
+html.wp-mobile-anim-prep:not(.wp-mobile-anim-ready) body.wp-alive-page .ai-chat-head,
+html.wp-mobile-anim-prep:not(.wp-mobile-anim-ready) body.wp-alive-page .ai-chat-box,
+html.wp-mobile-anim-prep:not(.wp-mobile-anim-ready) body.wp-alive-page .ai-chat-form {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+@media (max-width: 720px) {
+  .bottom-nav {
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+
+  .bottom-nav .nav-item,
+  .bottom-nav a {
+    font-size: 10.5px !important;
+  }
+
+  .bottom-nav .nav-icon,
+  .bottom-nav .nav-icon svg,
+  .bottom-nav .nav-icon [data-lucide] {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  body:has(.ai-chat-page) .container {
+    padding: 12px 10px 104px !important;
+  }
+
+  .ai-chat-page {
+    margin: 10px auto 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .bottom-nav .nav-item,
+  .bottom-nav a {
+    font-size: 10px !important;
+  }
+
+  .bottom-nav .nav-icon,
+  .bottom-nav .nav-icon svg,
+  .bottom-nav .nav-icon [data-lucide] {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+/* marker: wp-v54-ai-chat-blank-page-fix-20260529 */
+
+/* =========================================================
+   wp-v56-navbar-profile-ai-order-fix-20260529
+   FIX NAVBAR 6 MENU + URUTAN PROFIL SEBELUM AI
+   Urutan akhir: Beranda, Pelatihan, Kerja, Jaminan, Profil, AI
+   ========================================================= */
+
+body {
+  padding-bottom: 76px !important;
+}
+
+.bottom-nav {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 76px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  background: #ffffff !important;
+  border-top: 1px solid #e5e7eb !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  overflow: visible !important;
+  z-index: 99999 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Paksa urutan navbar walaupun urutan di Blade belum rapi */
+.bottom-nav .nav-item:nth-child(1),
+.bottom-nav a:nth-child(1) {
+  order: 1 !important;
+}
+
+.bottom-nav .nav-item:nth-child(2),
+.bottom-nav a:nth-child(2) {
+  order: 2 !important;
+}
+
+.bottom-nav .nav-item:nth-child(3),
+.bottom-nav a:nth-child(3) {
+  order: 3 !important;
+}
+
+.bottom-nav .nav-item:nth-child(4),
+.bottom-nav a:nth-child(4) {
+  order: 4 !important;
+}
+
+.bottom-nav a[href*="profil"],
+.bottom-nav a[href*="/profil"] {
+  order: 5 !important;
+}
+
+.bottom-nav a[href*="ai-chat"],
+.bottom-nav a[href*="/ai-chat"] {
+  order: 6 !important;
+}
+
+.bottom-nav .nav-item,
+.bottom-nav a {
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 76px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 0 2px !important;
+  color: #64748b !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+.bottom-nav .nav-item.active,
+.bottom-nav a.active {
+  color: var(--blue) !important;
+}
+
+.bottom-nav .nav-item > span:last-child,
+.bottom-nav a > span:last-child {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.bottom-nav .nav-icon {
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  min-height: 23px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+}
+
+.bottom-nav .nav-icon svg,
+.bottom-nav .nav-icon [data-lucide] {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  display: block !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  stroke-width: 2.2 !important;
+}
+
+@media (max-width: 720px) {
+  .bottom-nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    height: 76px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .bottom-nav .nav-item,
+  .bottom-nav a {
+    height: 76px !important;
+    font-size: 10.5px !important;
+    gap: 4px !important;
+    padding: 0 1px !important;
+  }
+
+  .bottom-nav .nav-icon {
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
+    min-height: 21px !important;
+  }
+
+  .bottom-nav .nav-icon svg,
+  .bottom-nav .nav-icon [data-lucide] {
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
+    min-height: 21px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .bottom-nav .nav-item,
+  .bottom-nav a {
+    font-size: 10px !important;
+  }
+
+  .bottom-nav .nav-icon,
+  .bottom-nav .nav-icon svg,
+  .bottom-nav .nav-icon [data-lucide] {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+  }
+}
+
+/* marker: wp-v56-navbar-profile-ai-order-fix-20260529 */
+
+/* =========================================================
+   wp-v58-final-six-navbar-ai-visible-20260529
+   FINAL FIX NAVBAR 6 MENU
+   Urutan: Beranda - Pelatihan - Kerja - Jaminan - Profil - AI
+   Fix utama:
+   - override semua repeat(5,1fr)
+   - cegah item AI kepotong/keluar layar
+   - reset padding desktop yang bisa bikin menu terakhir hilang
+   ========================================================= */
+
+body {
+  padding-bottom: 76px !important;
+  overflow-x: hidden !important;
+}
+
+.bottom-nav {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 76px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border-top: 1px solid #e5e7eb !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  overflow: visible !important;
+  z-index: 999999 !important;
+  transform: none !important;
+  animation: none !important;
+  box-sizing: border-box !important;
+}
+
+.bottom-nav .nav-item,
+.bottom-nav a {
+  position: relative !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 0 1px !important;
+  margin: 0 !important;
+  color: #64748b !important;
+  font-size: 10.8px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* Jangan biarkan CSS lama menyembunyikan item terakhir */
+.bottom-nav .nav-item:nth-child(6),
+.bottom-nav a:nth-child(6),
+.bottom-nav a[href*="ai-chat"],
+.bottom-nav a[href*="/ai-chat"] {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  order: 6 !important;
+}
+
+/* Profil tetap sebelum AI */
+.bottom-nav a[href*="profil"],
+.bottom-nav a[href*="/profil"] {
+  order: 5 !important;
+}
+
+.bottom-nav .nav-item:nth-child(1),
+.bottom-nav a:nth-child(1) {
+  order: 1 !important;
+}
+
+.bottom-nav .nav-item:nth-child(2),
+.bottom-nav a:nth-child(2) {
+  order: 2 !important;
+}
+
+.bottom-nav .nav-item:nth-child(3),
+.bottom-nav a:nth-child(3) {
+  order: 3 !important;
+}
+
+.bottom-nav .nav-item:nth-child(4),
+.bottom-nav a:nth-child(4) {
+  order: 4 !important;
+}
+
+.bottom-nav .nav-item.active,
+.bottom-nav a.active {
+  color: var(--blue) !important;
+}
+
+.bottom-nav .nav-item > span:last-child,
+.bottom-nav a > span:last-child {
+  display: block !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  line-height: 1.15 !important;
+}
+
+.bottom-nav .nav-icon {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  max-width: 22px !important;
+  max-height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 22px !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  color: currentColor !important;
+}
+
+.bottom-nav .nav-icon svg,
+.bottom-nav .nav-icon [data-lucide] {
+  width: 21px !important;
+  height: 21px !important;
+  min-width: 21px !important;
+  min-height: 21px !important;
+  display: block !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  stroke-width: 2.2 !important;
+}
+
+/* Desktop override: jangan pakai padding center dari CSS lama */
+@media (min-width: 1024px) {
+  .bottom-nav {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1441px) {
+  .bottom-nav {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .bottom-nav {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 76px !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .bottom-nav .nav-item,
+  .bottom-nav a {
+    height: 76px !important;
+    min-height: 76px !important;
+    font-size: 10px !important;
+    gap: 4px !important;
+    padding: 0 !important;
+  }
+
+  .bottom-nav .nav-icon {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    flex-basis: 20px !important;
+  }
+
+  .bottom-nav .nav-icon svg,
+  .bottom-nav .nav-icon [data-lucide] {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .bottom-nav .nav-item,
+  .bottom-nav a {
+    font-size: 9.5px !important;
+  }
+}
+
+/* marker: wp-v58-final-six-navbar-ai-visible-20260529 */
+
